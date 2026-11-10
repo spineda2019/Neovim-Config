@@ -66,7 +66,8 @@ return {
                     "rust",
                     "javascript",
                     "typescript",
-                    "lua",
+                    -- Prefer Neovim's bundled lua parser; the plugin-built one
+                    -- mismatches 0.12 highlight queries (Invalid field "operator").
                     "vim",
                     "vimdoc",
                     "query",
