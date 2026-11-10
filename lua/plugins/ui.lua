@@ -19,6 +19,9 @@ return {
                 { "<leader>b", group = "buffer" },
                 { "<leader>g", group = "git" },
                 { "<leader>v", group = "lsp" },
+                { "<leader>vr", group = "refactor" },
+                { "<leader>vw", group = "workspace" },
+                { "<leader>vc", group = "code" },
             },
         },
         keys = {
