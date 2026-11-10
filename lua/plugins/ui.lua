@@ -22,6 +22,7 @@ return {
                 { "<leader>vr", group = "refactor" },
                 { "<leader>vw", group = "workspace" },
                 { "<leader>vc", group = "code" },
+                { "<leader>d", group = "debug" },
             },
         },
         keys = {
