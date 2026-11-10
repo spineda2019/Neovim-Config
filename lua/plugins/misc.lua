@@ -112,18 +112,18 @@ return {
 
             vim.keymap.set("n", "<leader>a", function()
                 harpoon:list():append()
-            end)
+            end, { desc = "Harpoon append" })
             vim.keymap.set("n", "<C-e>", function()
                 harpoon.ui:toggle_quick_menu(harpoon:list())
-            end)
+            end, { desc = "Harpoon menu" })
 
             -- Toggle previous & next buffers stored within Harpoon list
             vim.keymap.set("n", "<C-S-P>", function()
                 harpoon:list():prev()
-            end)
+            end, { desc = "Harpoon prev" })
             vim.keymap.set("n", "<C-S-N>", function()
                 harpoon:list():next()
-            end)
+            end, { desc = "Harpoon next" })
         end,
     },
 

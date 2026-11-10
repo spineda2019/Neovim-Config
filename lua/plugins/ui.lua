@@ -11,6 +11,28 @@ return {
     -- })
 
     {
+        "folke/which-key.nvim",
+        event = "VeryLazy",
+        opts = {
+            spec = {
+                { "<leader>f", group = "find" },
+                { "<leader>b", group = "buffer" },
+                { "<leader>g", group = "git" },
+                { "<leader>v", group = "lsp" },
+            },
+        },
+        keys = {
+            {
+                "<leader>?",
+                function()
+                    require("which-key").show({ global = false })
+                end,
+                desc = "Buffer local keymaps",
+            },
+        },
+    },
+
+    {
         "folke/tokyonight.nvim",
         -- event = "VeryLazy",
         priority = 1000,

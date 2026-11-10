@@ -126,10 +126,10 @@ else
 	})
 end
 
-vim.api.nvim_set_keymap("n", "<leader>t", ":lua OpenTerminalAbove()<CR>", { noremap = true, silent = true })
-vim.api.nvim_set_keymap("n", "<leader>/", ":lua ExitSearchPattern()<CR>", { noremap = true, silent = true })
-vim.api.nvim_set_keymap("n", "<leader>h", ":lua OpenFileTreeLeft()<CR>", { noremap = true, silent = true })
-vim.api.nvim_set_keymap("n", "<leader>l", ":lua OpenFileTreeRight()<CR>", { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>t", OpenTerminalAbove, { desc = "Open terminal" })
+vim.keymap.set("n", "<leader>/", ExitSearchPattern, { desc = "Clear search highlight" })
+vim.keymap.set("n", "<leader>h", OpenFileTreeLeft, { desc = "File tree left" })
+vim.keymap.set("n", "<leader>l", OpenFileTreeRight, { desc = "File tree right" })
 
 vim.cmd([[ 
 autocmd BufEnter * highlight ColorColumn ctermbg=darkyellow guibg=darkyellow
