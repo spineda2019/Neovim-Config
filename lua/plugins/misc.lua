@@ -226,25 +226,25 @@ return {
                 desc = "Debug: continue / start",
             },
             {
-                "<leader>do",
+                "<leader>dk",
                 function()
-                    require("dap").step_over()
+                    require("dap").step_out()
                 end,
-                desc = "Debug: step over",
+                desc = "Debug: step out",
             },
             {
-                "<leader>di",
+                "<leader>dj",
                 function()
                     require("dap").step_into()
                 end,
                 desc = "Debug: step into",
             },
             {
-                "<leader>dO",
+                "<leader>dl",
                 function()
-                    require("dap").step_out()
+                    require("dap").step_over()
                 end,
-                desc = "Debug: step out",
+                desc = "Debug: step over",
             },
             {
                 "<leader>dt",
