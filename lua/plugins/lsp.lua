@@ -119,6 +119,12 @@ return {
                 }),
             })
 
+            -- Compilers clangd may execute to extract system includes.
+            -- Only applies when compile_commands.json uses a matching compiler.
+            local clangd_query_drivers = {
+                "/usr/bin/arm-none-eabi-*",
+            }
+
             require("mason-lspconfig").setup({
                 ensure_installed = {
                     "rust_analyzer",
@@ -137,13 +143,20 @@ return {
                         local lua_opts = lsp_zero.nvim_lua_ls()
                         require("lspconfig").lua_ls.setup(lua_opts)
                     end,
+                    clangd = function()
+                        require("lspconfig").clangd.setup({
+                            cmd = {
+                                "clangd",
+                                "--query-driver=" .. table.concat(clangd_query_drivers, ","),
+                            },
+                        })
+                    end,
                 },
             })
 
             require("lspconfig").pyright.setup({})
             require("lspconfig").pyright.setup({})
             require("lspconfig").omnisharp.setup({})
-            require("lspconfig").clangd.setup({})
             require("lspconfig").rust_analyzer.setup({
                 settings = {
                     ["rust-analyzer"] = {
